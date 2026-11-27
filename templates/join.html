@@ -1,11 +1,15 @@
 {% extends "base.html" %}
 {% block c %}
-<h2>{{'Create admin account' if first else 'Join ShowProof'}}</h2>
-<form method="post">
-    {{tok()}}
-    <input type="hidden" name="token" value="{{tok_value}}">
-    <input name="name" placeholder="Name" required><br>
-    <input name="pw" type="password" placeholder="Password (8+ chars)" required><br>
-    <button>Create account</button>
-</form>
+<div class="container" style="max-width: 400px; margin: 4rem auto;">
+    <div class="card card-content" style="text-align: center;">
+        <h2 style="margin-bottom: var(--spacing-lg);">{{'Create admin account' if first else 'Join ShowProof'}}</h2>
+        <form method="post" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+            {{tok()}}
+            <input type="hidden" name="token" value="{{tok_value}}">
+            <input name="name" placeholder="Name" required>
+            <input name="pw" type="password" placeholder="Password (8+ chars)" required>
+            <button class="btn btn-primary">Create account</button>
+        </form>
+    </div>
+</div>
 {% endblock %}
