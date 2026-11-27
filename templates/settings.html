@@ -1,0 +1,39 @@
+{% extends "base" %}
+{% block c %}
+<h2>{{u.name}}</h2>
+<h3>setlist.fm</h3>
+<p class="mu">Shows you attended are imported daily. Last sync: {{u.last_sync|ts}}</p>
+<form method="post">
+    {{tok()}}
+    <input name="sfm_user" value="{{u.sfm_user or ''}}" placeholder="setlist.fm username">
+    <button>Save &amp; import</button>
+</form>
+{% if u.sfm_user %}
+    <form method="post" action="/sync">
+        {{tok()}}
+        <button class="l">Sync now</button>
+    </form>
+{% endif %}
+<h3>Venue images</h3>
+<p class="mu">Picked automatically from Wikipedia when a match exists. Replace any that are wrong or missing.</p>
+{% for v in venues %}
+    <form class="venrow" method="post" action="/venue/replace" enctype="multipart/form-data">
+        {{tok()}}
+        <img src="/venue.img?n={{v.venue|urlencode}}&c={{v.city|urlencode}}" onerror="this.style.visibility='hidden'">
+        <div>
+            <b>{{v.venue}}</b><br>
+            <input type="hidden" name="n" value="{{v.venue}}">
+            <input type="hidden" name="c" value="{{v.city}}">
+            <input type="file" name="file" accept="image/*" required>
+            <button>Replace</button>
+        </div>
+    </form>
+{% endfor %}
+{% if u.admin %}
+    <p><a href="/invites">Manage invites</a></p>
+{% endif %}
+<form method="post" action="/logout">
+    {{tok()}}
+    <button>Log out</button>
+</form>
+{% endblock %}

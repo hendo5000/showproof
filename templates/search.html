@@ -1,0 +1,20 @@
+{% extends "base" %}
+{% block c %}
+<h2>Search setlist.fm</h2>
+<form>
+    <input name="artist" value="{{a}}" placeholder="Artist" required>
+    <input name="year" value="{{y}}" placeholder="Year" size="6">
+    <button>Search</button>
+</form>
+{% for r in res %}
+    <div class="row">
+        <b>{{r.artist}}</b> · {{r.date}}<br>
+        <span class="mu">{{r.venue}}, {{r.city}} · {{r.setlist|length}} songs</span>
+        <form method="post" action="/add">
+            {{tok()}}
+            <input type="hidden" name="sid" value="{{r.sid}}">
+            <button>I was there</button>
+        </form>
+    </div>
+{% endfor %}
+{% endblock %}

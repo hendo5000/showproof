@@ -1,0 +1,14 @@
+{% extends "base" %}
+{% block c %}
+<h2>Add a show</h2>
+<form method="post">
+    {{tok()}}
+    <input name="artist" placeholder="Artist" required><br>
+    <input name="venue" placeholder="Venue"><br>
+    <input name="city" placeholder="City"><br>
+    <input type="date" name="date" required><br>
+    <textarea name="setlist" rows="6" cols="36" placeholder="Setlist, one song per line"></textarea><br>
+    <textarea name="notes" rows="3" cols="36" placeholder="Notes"></textarea><br>
+    <button>Save</button>
+</form>
+{% endblock %}

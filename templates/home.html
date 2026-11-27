@@ -1,0 +1,38 @@
+{% extends "base" %}
+{% block c %}
+<h1>{{who.name}}'s shows <span class="mu">{{rows|length}}</span></h1>
+<form class="chips">
+    {% if sort!='date' or year %}
+        <a class="x" href="{{request.path}}">✕</a>
+    {% endif %}
+    <select name="year" onchange="this.form.submit()">
+        <option value="">Years</option>
+        {% for y in years %}
+            <option {{'selected' if y==year}}>{{y}}</option>
+        {% endfor %}
+    </select>
+    <select name="sort" onchange="this.form.submit()">
+        {% for k,l in [('date','Newest'),('oldest','Oldest'),('artist','Artist'),('venue','Venue'),('city','City'),('added','Recently added')] %}
+            <option value="{{k}}" {{'selected' if k==sort}}>Sort: {{l}}</option>
+        {% endfor %}
+    </select>
+</form>
+<div class="grid">
+    {% for r in rows %}
+        <a class="card" href="/c/{{r.id}}" style="--h:{{r.artist|hue}}">
+            {% if r.poster %}
+                <img loading="lazy" src="/cover/{{r.id}}?v={{r.poster[:8]}}">
+            {% elif r.venue %}
+                <img loading="lazy" src="/venue.img?n={{r.venue|urlencode}}&c={{r.city|urlencode}}" onerror="this.remove()">
+            {% endif %}
+            <div class="ov">
+                <b>{{r.artist}}</b>
+                <span>{{r.date}} · {{r.venue}}</span>
+            </div>
+            {% if r.n %}<i class="dot">{{r.n}}</i>{% endif %}
+        </a>
+    {% else %}
+        <p class="mu">Nothing yet. Set your setlist.fm username under Me, or tap + at the top.</p>
+    {% endfor %}
+</div>
+{% endblock %}

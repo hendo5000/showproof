@@ -1,0 +1,9 @@
+{% macro badge(m) %}
+    <i class="bd">
+        {% if m.platform %}
+            <svg viewBox="0 0 24 24">{{ICONS[m.platform]|safe}}</svg>
+        {% else %}
+            {{(m.uname or '?')[:1]|upper}}
+        {% endif %}
+    </i>
+{% endmacro %}

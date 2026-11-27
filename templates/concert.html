@@ -1,0 +1,137 @@
+{% extends "base" %}
+{% block c %}
+{% from "macros" import badge %}
+<div class="card hero" style="--h:{{c.artist|hue}}">
+    {% if c.poster %}
+        <img src="/cover/{{c.id}}?v={{c.poster[:8]}}">
+    {% elif c.venue %}
+        <img src="/venue.img?n={{c.venue|urlencode}}&c={{c.city|urlencode}}" onerror="this.remove()">
+    {% endif %}
+    <div class="ov">
+        <b>{{c.artist}}</b>
+        <span>{{c.date}}</span>
+    </div>
+</div>
+<p class="mu">{{c.venue}}{% if c.city %}, {{c.city}}{% endif %}</p>
+<p class="mu">Who went:</p>
+<div class="attendees">
+    <a class="attendee-badge" href="/u/{{owner}}">{{owner}}</a>
+    {% for a in att %}
+    <span class="attendee-badge">
+        <a href="/u/{{a.name}}" style="color:inherit; text-decoration:none;">{{a.name}}</a>
+        {% if mine %} 
+            <form class="i" method="post" action="/c/{{c.id}}/untag" style="display:inline;">
+                {{tok()}}
+                <input type="hidden" name="uid" value="{{a.id}}">
+                <button class="l" style="padding:0; margin:0; font-size:12px; line-height:1; text-decoration:none;">×</button>
+            </form>
+        {% endif %}
+    </span>
+    {% endfor %}
+</div>
+{% if mine and others %}
+    <form method="post" action="/c/{{c.id}}/tag">
+        {{tok()}}
+        <select name="uid">
+            {% for o in others %}
+                <option value="{{o.id}}">{{o.name}}</option>
+            {% endfor %}
+        </select>
+        <button>Tag</button>
+    </form>
+{% endif %}
+{% if can %}
+    <form method="post" action="/c/{{c.id}}/notes">
+        {{tok()}}
+        <textarea name="notes" rows="3" style="width:100%" placeholder="Notes">{{c.notes}}</textarea>
+        <button>Save notes</button>
+    </form>
+    <form method="post" action="/c/{{c.id}}/poster" enctype="multipart/form-data">
+        {{tok()}}
+        <input type="file" name="file" accept="image/*" required>
+        <button>Change cover</button>
+    </form>
+{% elif c.notes %}
+    <p>{{c.notes}}</p>
+{% endif %}
+<h3>Media</h3>
+<div class="g">
+    {% for m in media %}
+        <div>
+            <div class="tile" data-i="{{loop.index0}}">
+                {% if m.kind=='image' %}
+                    <img loading="lazy" src="/media/{{m.id}}">
+                {% else %}
+                    <video preload="metadata" muted playsinline src="/media/{{m.id}}#t=0.1"></video>
+                    <span class="play">▶</span>
+                {% endif %}
+                {{badge(m)}}
+            </div>
+            {% if can %}
+                <div class="acts">
+                    <form method="post" action="/media/{{m.id}}/delete">
+                        {{tok()}}
+                        <button class="l">remove</button>
+                    </form>
+                    {% if m.kind=='image' %}
+                        <form method="post" action="/c/{{c.id}}/poster">
+                            {{tok()}}
+                            <input type="hidden" name="mid" value="{{m.id}}">
+                            <button class="l">set cover</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% if can %}
+    <form method="post" action="/c/{{c.id}}/upload" enctype="multipart/form-data">
+        {{tok()}}
+        <input type="file" name="files" multiple accept="image/*,video/*" required>
+        <button>Upload</button>
+    </form>
+    <form method="post" action="/c/{{c.id}}/link">
+        {{tok()}}
+        <input name="url" type="url" placeholder="Paste an Instagram post/reel link" size="34" required>
+        <button>Fetch</button>
+    </form>
+{% endif %}
+{% if songs %}
+    <h3>Setlist</h3>
+<ul class="setlist">
+    {% for s in songs %}
+        <li>{{s}}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% if mine %}
+    <form method="post" action="/c/{{c.id}}/delete" onsubmit="return confirm('Delete this show and its media?')">
+        {{tok()}}
+        <button class="l">Delete show</button>
+    </form>
+{% endif %}
+<div id="viewer">
+    <button id="vx">✕</button>
+    <div id="vs">
+        {% for m in media %}
+            <section>
+                {% if m.kind=='image' %}
+                    <img src="/media/{{m.id}}">
+                {% else %}
+                    <video src="/media/{{m.id}}" controls muted loop playsinline preload="none"></video>
+                {% endif %}
+                {{badge(m)}}
+            </section>
+        {% endfor %}
+    </div>
+</div>
+<script>
+    const V=document.getElementById('viewer'),S=document.getElementById('vs');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(v){e.isIntersecting?v.play().catch(()=>{}):v.pause()}}),{threshold:.6});
+    S.querySelectorAll('section').forEach(s=>io.observe(s));
+    document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{V.classList.add('on');document.body.style.overflow='hidden';S.children[t.dataset.i].scrollIntoView()});
+    function cl(){V.classList.remove('on');document.body.style.overflow='';S.querySelectorAll('video').forEach(v=>v.pause())}
+    document.getElementById('vx').onclick=cl;document.addEventListener('keydown',e=>{if(e.key=='Escape')cl()});
+</script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base" %}
+{% block c %}
+<h2>Invites</h2>
+<form method="post">
+    {{tok()}}
+    <button>New invite link</button>
+</form>
+{% for r in rows %}
+    <div class="row">
+        {% if r.who %}
+            <span class="mu">Used by {{r.who}}</span>
+        {% else %}
+            <code>{{request.host_url}}join?token={{r.token}}</code>
+        {% endif %}
+    </div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base" %}
+{% block c %}
+<h2>People</h2>
+{% for r in rows %}
+    <a class="row" href="/u/{{r.name}}">
+        <b>{{r.name}}</b> <span class="mu">{{r.n}} shows</span>
+    </a>
+{% endfor %}
+{% endblock %}

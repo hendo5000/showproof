@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>ShowProof</title>
+    <link rel="icon" href="/logo.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="ShowProof">
+    <meta name="theme-color" content="#0d0d12">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <a class="brand" href="/">
+        <img src="/logo.svg" alt="">
+        <b>ShowProof</b>
+    </a>
+    {% if g.user %}
+    <a class="ib" href="/new" aria-label="Add show">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    </a>
+    {% endif %}
+</header>
+<main>
+    {% for m in get_flashed_messages() %}
+    <p class="flash">{{m}}</p>
+    {% endfor %}
+    {% block c %}{% endblock %}
+</main>
+{% if g.user %}
+    {% set e = request.endpoint %}
+    <div class="bar">
+        <nav class="pill">
+            <a href="/" class="{{'on' if e in ('home','user','concert','new')}}">
+                <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>
+                Shows
+            </a>
+            <a href="/people" class="{{'on' if e=='people'}}">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 010 7M18 15c2.5.6 4 2.4 4 6"/></svg>
+                People
+            </a>
+            <a href="/settings" class="{{'on' if e in ('settings','invites')}}">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>
+                Me
+            </a>
+        </nav>
+        <a class="sb {{'on' if e=='search'}}" href="/search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
+        </a>
+    </div>
+{% endif %}
+</body>
+</html>
