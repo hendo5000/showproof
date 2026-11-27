@@ -92,7 +92,7 @@ def login():
         if u and check_password_hash(u["pw"], request.form["pw"]):
             session.clear(); session["uid"] = u["id"]; session.permanent = True; return redirect("/")
         flash("Wrong name or password")
-    return render_template("login", first=not q("SELECT 1 FROM users"))
+    return render_template("login.html", first=not q("SELECT 1 FROM users"))
 
 @app.route("/join", methods=["GET", "POST"])
 def join():
@@ -108,7 +108,7 @@ def join():
             uid = run("INSERT INTO users(name,pw,admin) VALUES(?,?,?)", name, generate_password_hash(pw), int(first)).lastrowid
             if not first: run("UPDATE invites SET used_by=? WHERE token=?", uid, tok)
             session.clear(); session["uid"] = uid; session.permanent = True; return redirect("/")
-    return render_template("join", tok_value=tok, first=first)
+    return render_template("join.html", tok_value=tok, first=first)
 
 @app.post("/logout")
 def logout(): session.clear(); return redirect(url_for("login"))
@@ -117,7 +117,7 @@ def logout(): session.clear(); return redirect(url_for("login"))
 def invites():
     if not g.user["admin"]: abort(403)
     if request.method == "POST": run("INSERT INTO invites(token) VALUES(?)", secrets.token_urlsafe(16)); return redirect("/invites")
-    return render_template("invites", rows=q("SELECT i.*, u.name AS who FROM invites i LEFT JOIN users u ON u.id=i.used_by"))
+    return render_template("invites.html", rows=q("SELECT i.*, u.name AS who FROM invites i LEFT JOIN users u ON u.id=i.used_by"))
 
 # ---------- concerts ----------
 SORTS = {"date": "date DESC", "oldest": "date ASC", "artist": "artist COLLATE NOCASE", "venue": "venue COLLATE NOCASE",
@@ -131,7 +131,7 @@ def page(u):
     a = [u["id"], u["id"]]
     if year.isdigit(): sql += " AND substr(c.date,1,4)=?"; a.append(year)
     years = [r["y"] for r in q("SELECT DISTINCT substr(date,1,4) y FROM concerts ORDER BY y DESC")]
-    return render_template("home", who=u, rows=q(sql + " ORDER BY " + SORTS[sort], *a), years=years, sort=sort, year=year,
+    return render_template("home.html", who=u, rows=q(sql + " ORDER BY " + SORTS[sort], *a), years=years, sort=sort, year=year,
                            mine=u["id"] == g.user["id"])
 
 @app.route("/")
@@ -142,7 +142,7 @@ def user(name): return page((q("SELECT * FROM users WHERE name=?", name) or [Non
 
 @app.route("/people")
 def people():
-    return render_template("people", rows=q("SELECT name,(SELECT COUNT(*) FROM concerts WHERE user_id=users.id) n FROM users ORDER BY name"))
+    return render_template("people.html", rows=q("SELECT name,(SELECT COUNT(*) FROM concerts WHERE user_id=users.id) n FROM users ORDER BY name"))
 
 @app.route("/search")
 def search():
@@ -154,7 +154,7 @@ def search():
             res = [norm(s) for s in sfm("search/setlists", **p).get("setlist", [])]
         except Exception as e:
             flash(f"setlist.fm: {e}")
-    return render_template("search", res=res, a=a, y=y)
+    return render_template("search.html", res=res, a=a, y=y)
 
 @app.post("/add")
 def add():
@@ -191,7 +191,7 @@ def settings():
         run("UPDATE users SET sfm_user=?, last_sync=0 WHERE id=?", request.form["sfm_user"].strip(), g.user["id"])
         threading.Thread(target=sync_bg, args=(g.user["id"],), daemon=True).start()
         flash("Saved. Importing in the background; refresh in a minute."); return redirect("/settings")
-    return render_template("settings", u=q("SELECT * FROM users WHERE id=?", g.user["id"])[0],
+    return render_template("settings.html", u=q("SELECT * FROM users WHERE id=?", g.user["id"])[0],
         venues=q("SELECT DISTINCT venue, city FROM concerts WHERE user_id=? AND venue!='' ORDER BY venue", g.user["id"]))
 
 @app.post("/sync")
@@ -208,7 +208,7 @@ def new():
         cid = run("INSERT INTO concerts(user_id,artist,venue,city,date,setlist,notes) VALUES(?,?,?,?,?,?,?)",
                   g.user["id"], f["artist"], f["venue"], f["city"], f["date"], json.dumps(songs), f.get("notes", "")).lastrowid
         return redirect(f"/c/{cid}")
-    return render_template("new")
+    return render_template("new.html")
 
 def owned(cid):
     c = (q("SELECT * FROM concerts WHERE id=?", cid) or [None])[0] or abort(404)
@@ -219,7 +219,7 @@ def concert(cid):
     c = owned(cid)
     att = q("SELECT u.id,u.name FROM attendees a JOIN users u ON u.id=a.user_id WHERE a.concert_id=?", cid)
     ids = {a["id"] for a in att} | {c["user_id"]}
-    return render_template("concert", c=c, songs=json.loads(c["setlist"]), media=q("SELECT m.*, u.name uname FROM media m LEFT JOIN users u ON u.id=COALESCE(m.uploader,?) WHERE m.concert_id=? ORDER BY m.id", c["user_id"], cid),
+    return render_template("concert.html", c=c, songs=json.loads(c["setlist"]), media=q("SELECT m.*, u.name uname FROM media m LEFT JOIN users u ON u.id=COALESCE(m.uploader,?) WHERE m.concert_id=? ORDER BY m.id", c["user_id"], cid),
         can=g.user["id"] in ids, mine=c["user_id"] == g.user["id"], att=att,
         owner=q("SELECT name FROM users WHERE id=?", c["user_id"])[0]["name"],
         others=[u for u in q("SELECT id,name FROM users ORDER BY name") if u["id"] not in ids])
