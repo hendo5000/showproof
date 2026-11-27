@@ -12,9 +12,7 @@ RUN useradd -r -u 1000 app && mkdir /data && chown app /data
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY app.py .
-COPY templates/ ./templates/
-COPY static/ ./static/
+COPY . .
 
 USER app
 VOLUME /data
