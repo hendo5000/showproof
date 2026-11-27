@@ -1,62 +1,72 @@
 :root {
     color-scheme: dark;
     
-    /* Astryx-inspired Tokens */
-    --color-background-body: #0b0b10;
-    --color-background-surface: #15151c;
-    --color-background-muted: #1f1f29;
-    --color-border: rgba(255, 255, 255, 0.1);
-    --color-border-emphasized: rgba(255, 255, 255, 0.2);
-    --color-text-primary: #f4f4f6;
-    --color-text-secondary: #9a9aaa;
-    --color-accent: #a855f7;
+    /* Professional Astryx Palette */
+    --color-background-body: #0d0d12;
+    --color-background-surface: #1c1c24;
+    --color-background-muted: #2a2a34;
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-emphasized: rgba(255, 255, 255, 0.15);
+    --color-text-primary: #f9fafb;
+    --color-text-secondary: #9ca3af;
+    --color-accent: #8b5cf6;
     --color-on-accent: #ffffff;
+    --color-accent-hover: #a78bfa;
     
-    --radius-element: 12px;
-    --radius-container: 16px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
     --radius-full: 999px;
     
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 24px;
+    --spacing-xl: 32px;
     
     --size-element-md: 44px;
-    --shadow-low: 0 2px 4px rgba(0,0,0,0.3);
-    --shadow-med: 0 4px 12px rgba(0,0,0,0.5);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 24px rgba(0,0,0,0.5);
+    
+    --transition-fast: 0.15s ease;
+    --transition-standard: 0.25s ease;
 }
 
 * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
     margin: 0;
     background: var(--color-background-body);
     color: var(--color-text-primary);
-    font: 16px/1.5 'Inter', system-ui, -apple-system, sans-serif;
+    font: 16px/1.6 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 a {
     color: var(--color-accent);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--transition-fast);
 }
 
 a:hover {
-    color: #c084fd;
+    color: var(--color-accent-hover);
 }
 
 h1, h2, h3 {
     font-weight: 700;
     line-height: 1.2;
     margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
 }
 
-h1 { font-size: 1.8rem; }
+h1 { font-size: 1.75rem; }
 h2 { font-size: 1.5rem; }
-h3 { font-size: 1.1rem; margin: 1.5rem 0 0.75rem; }
+h3 { font-size: 1.1rem; margin: 2rem 0 1rem; }
 
 header {
     position: sticky;
@@ -67,9 +77,9 @@ header {
     justify-content: space-between;
     height: 64px;
     padding: 0 var(--spacing-md);
-    background: rgba(11, 11, 16, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(13, 13, 18, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -84,11 +94,13 @@ header {
     width: 32px;
     height: 32px;
     border-radius: 8px;
+    box-shadow: var(--shadow-sm);
 }
 
 .brand b {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 700;
+    letter-spacing: -0.03em;
 }
 
 .ib {
@@ -101,12 +113,14 @@ header {
     align-items: center;
     justify-content: center;
     color: var(--color-text-primary);
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
 }
 
 .ib:hover {
     background: var(--color-background-surface);
     border-color: var(--color-accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
 }
 
 .ib svg {
@@ -114,12 +128,12 @@ header {
     height: 20px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 2;
+    stroke-width: 2.5;
     stroke-linecap: round;
 }
 
 main {
-    max-width: 900px;
+    max-width: 800px;
     margin: 0 auto;
     padding: var(--spacing-md) var(--spacing-md) 120px;
 }
@@ -127,17 +141,19 @@ main {
 .row {
     background: var(--color-background-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-container);
+    border-radius: var(--radius-lg);
     padding: var(--spacing-md);
     margin: 0 0 var(--spacing-sm);
     display: block;
     color: inherit;
-    transition: transform 0.1s ease, border-color 0.2s ease;
+    transition: all var(--transition-standard);
 }
 
 .row:hover {
     border-color: var(--color-border-emphasized);
-    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.02);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
 }
 
 .mu {
@@ -148,7 +164,8 @@ main {
 
 h1 .mu {
     font-size: 1rem;
-    vertical-align: middle;
+    font-weight: 400;
+    opacity: 0.6;
     margin-left: var(--spacing-sm);
 }
 
@@ -157,18 +174,19 @@ input, select, textarea, button {
     color: var(--color-text-primary);
     background: var(--color-background-muted);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-element);
+    border-radius: var(--radius-md);
     padding: 0 var(--spacing-md);
     min-height: var(--size-element-md);
     max-width: 100%;
     margin: var(--spacing-xs) 0;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: all var(--transition-fast);
 }
 
 input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+    background: var(--color-background-surface);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
 }
 
 textarea {
@@ -185,19 +203,24 @@ button {
     font-weight: 600;
     color: var(--color-on-accent);
     cursor: pointer;
-    transition: filter 0.2s ease, transform 0.1s active;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 button:hover {
-    filter: brightness(1.1);
+    background: var(--color-accent-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
 }
 
 button:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
 }
 
 button.l {
-    background: none;
+    background: transparent;
     color: var(--color-accent);
     padding: 0;
     min-height: 0;
@@ -207,12 +230,21 @@ button.l {
     text-underline-offset: 3px;
 }
 
+button.l:hover {
+    background: transparent;
+    color: var(--color-accent-hover);
+    transform: none;
+}
+
 .flash {
-    background: rgba(168, 85, 247, 0.15);
-    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    color: #ddd6ff;
     padding: var(--spacing-md);
-    border-radius: var(--radius-element);
+    border-radius: var(--radius-md);
     margin-bottom: var(--spacing-md);
+    font-size: 0.95rem;
+    text-align: center;
 }
 
 form.i {
@@ -221,7 +253,7 @@ form.i {
 
 .g {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: var(--spacing-sm);
 }
 
@@ -231,11 +263,17 @@ form.i {
     overflow-x: auto;
     margin-bottom: var(--spacing-md);
     padding-bottom: var(--spacing-xs);
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+    display: none;
 }
 
 .chips select, .chips a {
-    height: 40px;
-    min-height: 40px;
+    height: 36px;
+    min-height: 36px;
     border-radius: var(--radius-full);
     padding: 0 var(--spacing-md);
     margin: 0;
@@ -245,11 +283,15 @@ form.i {
     text-decoration: none;
     color: var(--color-text-primary);
     flex: none;
+    background: var(--color-background-muted);
+    border: 1px solid var(--color-border);
+    font-size: 0.85rem;
+    font-weight: 500;
 }
 
 .chips a.x {
     background: var(--color-accent);
-    width: 40px;
+    width: 36px;
     padding: 0;
     justify-content: center;
     color: var(--color-on-accent);
@@ -257,26 +299,27 @@ form.i {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: var(--spacing-sm);
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-md);
 }
 
 .card {
     position: relative;
-    aspect-ratio: 16/9;
-    border-radius: var(--radius-container);
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-lg);
     overflow: hidden;
     display: block;
     color: #fff;
     text-decoration: none;
     border: 1px solid var(--color-border);
     background: linear-gradient(135deg, hsl(var(--h) 55% 38%), hsl(calc(var(--h) + 50) 65% 16%));
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: all var(--transition-standard);
 }
 
 .card:hover {
-    transform: scale(1.02);
-    box-shadow: var(--shadow-med);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .card img {
@@ -285,10 +328,16 @@ form.i {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform var(--transition-standard);
+}
+
+.card:hover img {
+    transform: scale(1.05);
 }
 
 .hero {
     margin-bottom: var(--spacing-sm);
+    aspect-ratio: 16/9;
 }
 
 .ov {
@@ -296,18 +345,21 @@ form.i {
     inset: auto 0 0;
     padding: 32px var(--spacing-md) var(--spacing-md);
     background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    z-index: 1;
 }
 
 .ov b {
     display: block;
     font-size: 1.2rem;
     font-weight: 700;
+    line-height: 1.2;
 }
 
 .ov span {
-    color: #ddd;
+    color: rgba(255,255,255,0.7);
     font-size: 0.85rem;
     display: block;
+    margin-top: 4px;
 }
 
 .dot {
@@ -315,14 +367,16 @@ form.i {
     top: var(--spacing-sm);
     right: var(--spacing-sm);
     background: var(--color-accent);
+    color: #fff;
     border-radius: var(--radius-full);
     min-width: 24px;
     height: 24px;
     font: 600 0.75rem/24px system-ui;
     text-align: center;
     font-style: normal;
-    padding: 0 7px;
-    box-shadow: var(--shadow-low);
+    padding: 0 6px;
+    box-shadow: var(--shadow-sm);
+    z-index: 2;
 }
 
 .bar {
@@ -334,24 +388,25 @@ form.i {
     gap: var(--spacing-sm);
     justify-content: center;
     padding: var(--spacing-md) var(--spacing-md) calc(12px + env(safe-area-inset-bottom));
-    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    background: linear-gradient(transparent, rgba(13, 13, 18, 0.9));
     z-index: 100;
 }
 
 .pill, .sb {
-    background: rgba(31, 31, 41, 0.85);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    height: 64px;
+    background: rgba(44, 44, 52, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border);
+    height: 56px;
+    box-shadow: var(--shadow-md);
 }
 
 .pill {
     display: flex;
     flex: 1;
-    max-width: 420px;
+    max-width: 400px;
     padding: 4px;
-    border-radius: 32px;
+    border-radius: var(--radius-full);
 }
 
 .pill a {
@@ -361,31 +416,32 @@ form.i {
     align-items: center;
     justify-content: center;
     gap: 2px;
-    border-radius: 28px;
-    color: #bbb;
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
     text-decoration: none;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
-    transition: all 0.2s ease;
+    transition: all var(--transition-fast);
 }
 
 .pill a.on {
-    background: rgba(168, 85, 247, 0.2);
-    color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
 }
 
 .sb {
-    width: 64px;
+    width: 56px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ddd;
-    transition: all 0.2s ease;
+    color: var(--color-text-secondary);
+    transition: all var(--transition-fast);
 }
 
 .sb.on {
     color: var(--color-accent);
+    background: rgba(139, 92, 246, 0.1);
 }
 
 .bar svg {
@@ -401,15 +457,18 @@ form.i {
 .tile {
     position: relative;
     aspect-ratio: 1;
-    border-radius: var(--radius-element);
+    border-radius: var(--radius-md);
     overflow: hidden;
     cursor: pointer;
     background: var(--color-background-muted);
-    transition: transform 0.2s ease;
+    transition: all var(--transition-standard);
+    border: 1px solid var(--color-border);
 }
 
 .tile:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-border-emphasized);
 }
 
 .tile img, .tile video {
@@ -427,7 +486,7 @@ form.i {
     justify-content: center;
     font-size: 1.6rem;
     color: #fff;
-    text-shadow: 0 1px 6px #000;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
 .acts {
@@ -443,13 +502,14 @@ form.i {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.7);
     color: #fff;
     font: 700 0.75rem system-ui;
     font-style: normal;
     display: flex;
     align-items: center;
     justify-content: center;
+    backdrop-filter: blur(4px);
 }
 
 .bd svg {
@@ -507,20 +567,27 @@ form.i {
     top: calc(12px + env(safe-area-inset-top));
     right: 16px;
     z-index: 210;
-    background: rgba(0,0,0,0.8);
+    background: rgba(0,0,0,0.6);
     border-radius: 50%;
     width: 40px;
     height: 40px;
     padding: 0;
     color: white;
     cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(4px);
+    transition: all var(--transition-fast);
 }
 
+#vx:hover {
+    background: rgba(0,0,0,0.8);
+    transform: scale(1.1);
+}
 
 .attendees {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-xs);
+    gap: var(--spacing-sm);
     align-items: center;
     margin: var(--spacing-sm) 0;
 }
@@ -528,20 +595,22 @@ form.i {
 .attendee-badge {
     background: var(--color-background-muted);
     border: 1px solid var(--color-border);
-    padding: 2px 8px;
+    padding: 4px 12px;
     border-radius: var(--radius-full);
     font-size: 0.85rem;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     color: var(--color-text-primary);
     text-decoration: none;
-    transition: background 0.2s ease;
+    transition: all var(--transition-fast);
 }
 
 .attendee-badge:hover {
     background: var(--color-background-surface);
     border-color: var(--color-accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
 }
 
 .setlist {
@@ -551,11 +620,12 @@ form.i {
 }
 
 .setlist li {
-    padding: var(--spacing-xs) 0;
+    padding: var(--spacing-sm) 0;
     border-bottom: 1px solid var(--color-border);
     display: flex;
     gap: var(--spacing-sm);
     font-size: 0.95rem;
+    color: var(--color-text-primary);
 }
 
 .setlist li::before {
@@ -567,4 +637,3 @@ form.i {
 .setlist li:last-child {
     border-bottom: none;
 }
-
