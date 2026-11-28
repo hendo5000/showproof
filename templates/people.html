@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block c %}
-<h2 style="margin-bottom: var(--spacing-lg);">People</h2>
-<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--spacing-md);">
+<h2 class="mb-lg">People</h2>
+<div class="grid grid-250">
     {% for r in rows %}
-        <a class="card card-content" href="/u/{{r.name}}" style="text-decoration: none; color: inherit; display: flex; justify-content: space-between; align-items: center;">
-            <b style="font-size: 1.1rem;">{{r.name}}</b>
-            <span style="color: var(--color-text-muted); font-size: 0.9rem;">{{r.n}} shows</span>
+        <a class="card card-content row-between link-plain" href="/u/{{r.name}}">
+            <b class="lead">{{r.name}}</b>
+            <span class="muted small">{{r.n}} shows</span>
         </a>
     {% endfor %}
 </div>

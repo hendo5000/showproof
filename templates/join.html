@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block c %}
-<div class="container" style="max-width: 400px; margin: 4rem auto;">
-    <div class="card card-content" style="text-align: center;">
-        <h2 style="margin-bottom: var(--spacing-lg);">{{'Create admin account' if first else 'Join ShowProof'}}</h2>
-        <form method="post" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+<div class="container narrow">
+    <div class="card card-content center">
+        <h2 class="mb-lg">{{'Create admin account' if first else 'Join ShowProof'}}</h2>
+        <form class="stack" method="post">
             {{tok()}}
             <input type="hidden" name="token" value="{{tok_value}}">
             <input name="name" placeholder="Name" required>

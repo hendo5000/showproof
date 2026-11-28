@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% block c %}
-<div class="container" style="max-width: 600px; margin: 2rem auto;">
-    <h2 style="margin-bottom: var(--spacing-lg);">Add a show</h2>
+<div class="container narrow narrow-wide">
+    <h2 class="mb-lg">Add a show</h2>
     <div class="card card-content">
-        <form method="post" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+        <form class="stack" method="post">
             {{tok()}}
             <input name="artist" placeholder="Artist" required>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+            <div class="grid-2">
                 <input name="venue" placeholder="Venue">
                 <input name="city" placeholder="City">
             </div>

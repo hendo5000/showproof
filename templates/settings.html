@@ -1,41 +1,41 @@
 {% extends "base.html" %}
 {% block c %}
-<div class="container" style="max-width: 800px;">
-    <h2 style="margin-bottom: var(--spacing-lg);">{{u.name}}</h2>
+<div class="container page-wide">
+    <h2 class="mb-lg">{{u.name}}</h2>
 
-    <div class="card card-content" style="margin-bottom: var(--spacing-lg);">
+    <div class="card card-content mb-lg">
         <h3 class="section-title">setlist.fm</h3>
-        <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">Shows you attended are imported daily. Last sync: {{u.last_sync|ts}}</p>
-        <form method="post" style="display: flex; gap: var(--spacing-sm); align-items: center; margin-bottom: var(--spacing-sm);">
+        <p class="muted mb-md">Shows you attended are imported daily. Last sync: {{u.last_sync|ts}}</p>
+        <form class="row mb-sm" method="post">
             {{tok()}}
-            <input name="sfm_user" value="{{u.sfm_user or ''}}" placeholder="setlist.fm username" style="flex: 1;">
+            <input class="grow" name="sfm_user" value="{{u.sfm_user or ''}}" placeholder="setlist.fm username">
             <button class="btn btn-primary">Save &amp; import</button>
         </form>
         {% if u.sfm_user %}
-            <form method="post" action="/sync" style="display: inline;">
+            <form class="inline" method="post" action="/sync">
                 {{tok()}}
-                <button class="btn btn-secondary" style="font-size: 12px;">Sync now</button>
+                <button class="btn btn-secondary text-xs">Sync now</button>
             </form>
         {% endif %}
     </div>
 
-    <div class="card card-content" style="margin-bottom: var(--spacing-lg);">
+    <div class="card card-content mb-lg">
         <h3 class="section-title">Venue images</h3>
-        <p style="color: var(--color-text-muted); margin-bottom: var(--spacing-md);">Picked automatically from Wikipedia when a match exists. Replace any that are wrong or missing.</p>
-        <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--spacing-md);">
+        <p class="muted mb-md">Picked automatically from Wikipedia when a match exists. Replace any that are wrong or missing.</p>
+        <div class="grid grid-200">
             {% for v in venues %}
-                <form class="card" method="post" action="/venue/replace" enctype="multipart/form-data" style="display: flex; flex-direction: column; overflow: hidden;">
+                <form class="card stack stack-flush" method="post" action="/venue/replace" enctype="multipart/form-data">
                     {{tok()}}
-                    <div class="card-media" style="height: 120px;">
-                        <img src="/venue.img?n={{v.venue|urlencode}}&c={{v.city|urlencode}}" onerror="this.style.visibility='hidden'" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div class="card-media media-short">
+                        <img class="cover-fill" src="/venue.img?n={{v.venue|urlencode}}&c={{v.city|urlencode}}" onerror="this.style.visibility='hidden'">
                     </div>
-                    <div class="card-content" style="padding: var(--spacing-sm);">
-                        <b style="display: block; margin-bottom: var(--spacing-xs); font-size: 0.9rem;">{{v.venue}}</b>
+                    <div class="card-content p-sm">
+                        <b class="block mb-xs small">{{v.venue}}</b>
                         <input type="hidden" name="n" value="{{v.venue}}">
                         <input type="hidden" name="c" value="{{v.city}}">
-                        <div style="display: flex; flex-direction: column; gap: var(--spacing-xs);">
-                            <input type="file" name="file" accept="image/*" required style="font-size: 10px; width: 100%;">
-                            <button class="btn btn-secondary" style="height: 32px; font-size: 11px;">Replace</button>
+                        <div class="stack stack-xs">
+                            <input class="w-full text-2xs" type="file" name="file" accept="image/*" required>
+                            <button class="btn btn-secondary btn-sm">Replace</button>
                         </div>
                     </div>
                 </form>
@@ -43,7 +43,7 @@
         </div>
     </div>
 
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: var(--spacing-xl);">
+    <div class="row-between mt-xl">
         {% if u.admin %}
             <a class="btn btn-ghost" href="/invites">Manage invites</a>
         {% else %}
@@ -51,7 +51,7 @@
         {% endif %}
         <form method="post" action="/logout">
             {{tok()}}
-            <button class="btn btn-secondary" style="color: #ef4444;">Log out</button>
+            <button class="btn btn-secondary danger">Log out</button>
         </form>
     </div>
 </div>

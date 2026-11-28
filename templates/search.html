@@ -1,20 +1,20 @@
 {% extends "base.html" %}
 {% block c %}
-<h2 style="margin-bottom: var(--spacing-lg);">Search setlist.fm</h2>
-<form style="display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-lg); align-items: center;">
-    <input name="artist" value="{{a}}" placeholder="Artist" required style="flex: 1;">
-    <input name="year" value="{{y}}" placeholder="Year" style="width: 80px;">
+<h2 class="mb-lg">Search setlist.fm</h2>
+<form class="row mb-lg">
+    <input class="grow" name="artist" value="{{a}}" placeholder="Artist" required>
+    <input class="w-80" name="year" value="{{y}}" placeholder="Year">
     <button class="btn btn-primary">Search</button>
 </form>
-<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-lg);">
+<div class="grid grid-300 gap-lg">
     {% for r in res %}
         <div class="card card-content">
-            <b style="font-size: 1.1rem;">{{r.artist}}</b> <span style="color: var(--color-text-muted);">· {{r.date}}</span><br>
-            <span style="color: var(--color-text-muted); font-size: 0.9rem;">{{r.venue}}, {{r.city}} · {{r.setlist|length}} songs</span>
-            <form method="post" action="/add" style="margin-top: var(--spacing-md);">
+            <b class="lead">{{r.artist}}</b> <span class="muted">· {{r.date}}</span><br>
+            <span class="muted small">{{r.venue}}, {{r.city}} · {{r.setlist|length}} songs</span>
+            <form class="mt-md" method="post" action="/add">
                 {{tok()}}
                 <input type="hidden" name="sid" value="{{r.sid}}">
-                <button class="btn btn-primary" style="width: 100%;">I was there</button>
+                <button class="btn btn-primary w-full">I was there</button>
             </form>
         </div>
     {% endfor %}

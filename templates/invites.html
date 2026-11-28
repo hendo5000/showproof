@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% block c %}
-<h2 style="margin-bottom: var(--spacing-lg);">Invites</h2>
-<form method="post" style="margin-bottom: var(--spacing-lg);">
+<h2 class="mb-lg">Invites</h2>
+<form class="mb-lg" method="post">
     {{tok()}}
     <button class="btn btn-primary">New invite link</button>
 </form>
-<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--spacing-md);">
+<div class="grid grid-300">
     {% for r in rows %}
         <div class="card card-content">
             {% if r.who %}
-                <span style="color: var(--color-text-muted);">Used by <b style="color: var(--color-text-main);">{{r.who}}</b></span>
+                <span class="muted">Used by <b class="strong">{{r.who}}</b></span>
             {% else %}
-                <code style="display: block; background: var(--color-bg-muted); padding: var(--spacing-sm); border-radius: var(--radius-sm); word-break: break-all; font-family: monospace; font-size: 0.85rem; color: var(--color-accent);">{{request.host_url}}join?token={{r.token}}</code>
+                <code class="code-block">{{request.host_url}}join?token={{r.token}}</code>
             {% endif %}
         </div>
     {% endfor %}

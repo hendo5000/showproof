@@ -1,41 +1,36 @@
-:root {
-    color-scheme: dark;
-    
-    /* Astryx Pro Palette */
-    --color-bg-base: #0a0a0f;
-    --color-bg-surface: #14141c;
-    --color-bg-muted: #1c1c26;
-    --color-bg-overlay: rgba(0, 0, 0, 0.7);
-    
-    --color-border: rgba(255, 255, 255, 0.06);
-    --color-border-strong: rgba(255, 255, 255, 0.12);
-    
-    --color-text-main: #f3f4f6;
-    --color-text-muted: #9ca3af;
-    --color-text-dim: #6b7280;
-    
-    --color-accent: #8b5cf6;
-    --color-accent-soft: rgba(139, 92, 246, 0.15);
-    --color-accent-hover: #a78bfa;
-    --color-on-accent: #ffffff;
-    
-    --radius-xs: 4px;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-    --radius-full: 9999px;
-    
+/* ShowProof styles. Colour, type, radius and shadow come from the Astryx neutral theme
+   (static/astryx/theme.css, scoped by data-astryx-theme on <html>). Light/dark follows the OS.
+   The aliases below keep the older class names working while pointing at Astryx tokens. */
+html[data-astryx-theme] {
+    color-scheme: light dark;
+
+    --color-bg-base: var(--color-background-body);
+    --color-bg-surface: var(--color-background-card);
+    --color-bg-muted: var(--color-background-muted);
+    --color-bg-overlay: var(--color-overlay);
+    --color-border-strong: var(--color-border-emphasized);
+    --color-text-main: var(--color-text-primary);
+    --color-text-muted: var(--color-text-secondary);
+    --color-text-dim: var(--color-text-secondary);
+    --color-accent-soft: var(--color-accent-muted);
+    --color-accent-hover: color-mix(in srgb, var(--color-accent) 80%, var(--color-background-body));
+
+    --radius-xs: var(--radius-inner);
+    --radius-sm: var(--radius-inner);
+    --radius-md: var(--radius-element);
+    --radius-lg: var(--radius-container);
+
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
     --spacing-lg: 24px;
     --spacing-xl: 32px;
-    
-    --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
-    --shadow-md: 0 8px 16px rgba(0,0,0,0.5);
-    --shadow-lg: 0 16px 32px rgba(0,0,0,0.7);
-    
-    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --shadow-sm: var(--shadow-low);
+    --shadow-md: var(--shadow-med);
+    --shadow-lg: var(--shadow-high);
+
+    --transition: var(--duration-fast) ease;
 }
 
 * {
@@ -47,7 +42,7 @@ body {
     margin: 0;
     background: var(--color-bg-base);
     color: var(--color-text-main);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-family-body);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
 }
@@ -59,9 +54,9 @@ h1, h2, h3, h4 {
     letter-spacing: -0.02em;
 }
 
-h1 { font-size: 1.875rem; }
-h2 { font-size: 1.5rem; }
-h3 { font-size: 1.25rem; }
+h1 { font-size: var(--text-heading-1-size); }
+h2 { font-size: var(--text-heading-2-size); }
+h3 { font-size: var(--text-heading-3-size); }
 
 a {
     color: var(--color-accent);
@@ -85,7 +80,7 @@ header {
     top: 0;
     z-index: 100;
     height: 64px;
-    background: rgba(10, 10, 15, 0.8);
+    background: color-mix(in srgb, var(--color-background-body) 80%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
@@ -449,7 +444,7 @@ input:focus, textarea:focus, select:focus {
 }
 
 .pill {
-    background: rgba(20, 20, 28, 0.8);
+    background: color-mix(in srgb, var(--color-background-card) 80%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--color-border);
@@ -492,7 +487,7 @@ input:focus, textarea:focus, select:focus {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: rgba(20, 20, 28, 0.8);
+    background: color-mix(in srgb, var(--color-background-card) 80%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--color-border);
@@ -574,3 +569,64 @@ input:focus, textarea:focus, select:focus {
     margin-bottom: var(--spacing-lg);
     text-align: center;
 }
+
+/* ---------- Shared layout and text helpers (replace the old inline styles) ---------- */
+.mt-xs { margin-top: var(--spacing-xs); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mt-xl { margin-top: var(--spacing-xl); }
+.mb-xs { margin-bottom: var(--spacing-xs); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+
+.muted { color: var(--color-text-secondary); }
+.strong { color: var(--color-text-primary); }
+.danger { color: var(--color-text-error); text-decoration: none; }
+.lead { font-size: var(--font-size-lg); font-weight: 500; }
+.display-text { font-size: var(--font-size-xl); }
+.small { font-size: var(--font-size-sm); }
+.text-xs { font-size: var(--font-size-xs); }
+.text-2xs { font-size: var(--font-size-2xs); }
+.center { text-align: center; }
+.block { display: block; }
+.inline { display: inline; }
+.link-plain { color: inherit; text-decoration: none; }
+
+.row { display: flex; align-items: center; gap: var(--spacing-sm); }
+.row-xs { gap: var(--spacing-xs); }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.stack-sm { gap: var(--spacing-sm); }
+.stack-xs { gap: var(--spacing-xs); }
+.stack-flush { gap: 0; overflow: hidden; }
+.grow { flex: 1; }
+.w-80 { width: 80px; }
+.w-full { width: 100%; }
+
+.narrow { max-width: 400px; margin: 4rem auto; }
+.narrow-wide { max-width: 600px; margin: 2rem auto; }
+.page-wide { max-width: 800px; }
+
+.grid-200, .grid-250, .grid-300 { gap: var(--spacing-md); }
+.grid-200 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.grid-250 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.grid-300 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.gap-lg { gap: var(--spacing-lg); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
+
+.panel { background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.note { background: var(--color-bg-muted); padding: var(--spacing-md); border-radius: var(--radius-md); border-left: 4px solid var(--color-accent); }
+.code-block { display: block; background: var(--color-bg-muted); padding: var(--spacing-sm); border-radius: var(--radius-sm); word-break: break-all; font-family: var(--font-family-code); font-size: var(--font-size-sm); }
+.media-short { height: 120px; }
+.cover-fill { width: 100%; height: 100%; object-fit: cover; }
+
+.btn-sm { height: 32px; font-size: var(--font-size-xs); }
+.untag { padding: 0; margin: 0; font-size: var(--font-size-xs); line-height: 1; text-decoration: none; color: var(--color-text-secondary); }
+.btn-ghost.text-xs, .btn-secondary.text-xs { font-size: var(--font-size-xs); }
+
+/* Form controls inherit the Figtree body font instead of the browser default */
+button, input, textarea, select { font-family: inherit; }
+main.container { padding-top: var(--spacing-lg); }
