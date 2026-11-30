@@ -1,0 +1,51 @@
+/* Hallmark · v2.0.0 */
+/* Critique: Transitioning from a basic layout to a professional, consistent Modern Minimal design. */
+
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f9fafb;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-on-accent: #ffffff;
+  --color-border: #e5e7eb;
+  --color-border-hover: #d1d5db;
+  --color-bg-muted: #f3f4f6;
+  --color-text-muted: #6b7280;
+  --color-text-dim: #9ca3af;
+
+  --color-surface: #ffffff;
+  --color-surface-hover: #f3f4f6;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+[data-astryx-theme="dark"] {
+  --color-bg: #111827;
+  --color-bg-alt: #1f2937;
+  --color-text: #f9fafb;
+  --color-text-muted: #9ca3af;
+  --color-accent: #6366f1;
+  --color-accent-hover: #818cf8;
+  --color-border: #374151;
+  --color-surface: #1f2937;
+  --color-surface-hover: #374151;
+}
+
+html, body {
+  overflow-x: clip;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
