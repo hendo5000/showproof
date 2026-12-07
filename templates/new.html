@@ -1,20 +1,48 @@
 {% extends "base.html" %}
+{% block title %}Add a show · ShowProof{% endblock %}
 {% block c %}
-<div class="container narrow narrow-wide">
-    <h2 class="mb-lg">Add a show</h2>
-    <div class="card card-content">
-        <form class="stack" method="post">
-            {{tok()}}
-            <input name="artist" placeholder="Artist" required>
-            <div class="grid-2">
-                <input name="venue" placeholder="Venue">
-                <input name="city" placeholder="City">
-            </div>
-            <input type="date" name="date" required>
-            <textarea name="setlist" rows="6" placeholder="Setlist, one song per line"></textarea>
-            <textarea name="notes" rows="3" placeholder="Notes"></textarea>
-            <button class="btn btn-primary">Save show</button>
-        </form>
+<div class="form-page">
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">Add to the log</p>
+            <h1>Add a show</h1>
+            <p class="page-sub">Know the artist and date? Add the rest whenever you like — setlists and photos can come later.</p>
+        </div>
     </div>
+
+    <form class="panel form" method="post">
+        {{ tok() }}
+        <div class="field">
+            <label for="artist">Artist</label>
+            <input id="artist" name="artist" placeholder="Who did you see?" required>
+        </div>
+        <div class="form-row">
+            <div class="field">
+                <label for="venue">Venue</label>
+                <input id="venue" name="venue" placeholder="Alexandra Palace">
+            </div>
+            <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" placeholder="London, United Kingdom">
+            </div>
+        </div>
+        <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" value="{{ today }}" required>
+        </div>
+        <div class="field">
+            <label for="setlist">Setlist</label>
+            <textarea id="setlist" name="setlist" rows="6" placeholder="One song per line"></textarea>
+            <p class="hint">Optional. Paste the songs in the order they were played, one per line.</p>
+        </div>
+        <div class="field">
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="What do you remember?"></textarea>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary">Save show</button>
+            <a class="btn btn-secondary" href="/">Cancel</a>
+        </div>
+    </form>
 </div>
 {% endblock %}

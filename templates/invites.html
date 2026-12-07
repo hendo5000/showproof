@@ -1,19 +1,45 @@
 {% extends "base.html" %}
+{% block title %}Invites · ShowProof{% endblock %}
 {% block c %}
-<h2 class="mb-lg">Invites</h2>
-<form class="mb-lg" method="post">
-    {{tok()}}
-    <button class="btn btn-primary">New invite link</button>
-</form>
-<div class="grid grid-300">
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Admin</p>
+        <h1>Invites</h1>
+        <p class="page-sub">Create a one-time link for someone you want to add to this ShowProof.</p>
+    </div>
+    <form method="post">
+        {{ tok() }}
+        <button class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New invite link
+        </button>
+    </form>
+</div>
+
+{% if rows %}
+<div class="invite-list">
     {% for r in rows %}
-        <div class="card card-content">
+        <div class="invite">
             {% if r.who %}
-                <span class="muted">Used by <b class="strong">{{r.who}}</b></span>
+                <p class="invite__used"><span class="badge badge--used">Used</span> Joined as <b>{{ r.who }}</b></p>
             {% else %}
-                <code class="code-block">{{request.host_url}}join?token={{r.token}}</code>
+                <p class="small muted">Ready to use — send this link to one person.</p>
+                <div class="invite__link">
+                    <code>{{ request.host_url }}join?token={{ r.token }}</code>
+                    <button class="btn btn-secondary btn-sm" type="button"
+                            data-copy="{{ request.host_url }}join?token={{ r.token }}">Copy link</button>
+                </div>
             {% endif %}
         </div>
     {% endfor %}
 </div>
+{% else %}
+<div class="empty">
+    <div class="empty__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    </div>
+    <h2>No invites yet</h2>
+    <p>Create a link, then send it to the person you want to invite. Each link works once.</p>
+</div>
+{% endif %}
 {% endblock %}

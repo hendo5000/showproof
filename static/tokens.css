@@ -1,51 +1,210 @@
-/* Hallmark · v2.0.0 */
-/* Critique: Transitioning from a basic layout to a professional, consistent Modern Minimal design. */
+/* ShowProof design tokens.
+   Royal blue is the default; the accent palettes below swap the brand hue.
+   `data-theme` is resolved before paint: "light" or "dark" from the user's
+   preference, or from the OS when the preference is "system". */
 
 :root {
-  --color-bg: #ffffff;
-  --color-bg-alt: #f9fafb;
-  --color-text: #111827;
-  --color-text-muted: #6b7280;
-  --color-accent: #4f46e5;
-  --color-accent-hover: #4338ca;
-  --color-on-accent: #ffffff;
-  --color-border: #e5e7eb;
-  --color-border-hover: #d1d5db;
-  --color-bg-muted: #f3f4f6;
-  --color-text-muted: #6b7280;
-  --color-text-dim: #9ca3af;
+    color-scheme: light;
 
-  --color-surface: #ffffff;
-  --color-surface-hover: #f3f4f6;
-  
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 0.75rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
+    --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Royal blue stage-light palette */
+    --h: 225;
+    --bg: #f3f6fc;
+    --bg-glow-a: hsl(var(--h) 80% 50% / 0.09);
+    --bg-glow-b: hsl(calc(var(--h) + 34) 85% 50% / 0.055);
+    --surface: #ffffff;
+    --surface-2: #eaf0fb;
+    --surface-3: #dde6f7;
+    --text: #101a2e;
+    --text-muted: #55627c;
+    --border: #dbe4f3;
+    --border-strong: #c3d1e9;
+
+    --brand: #2453d4;
+    --brand-hover: #1b44b8;
+    --brand-solid: var(--brand);
+    --brand-solid-hover: var(--brand-hover);
+    --brand-soft: #e2eaff;
+    --on-brand: #ffffff;
+    --on-brand-solid: #ffffff;
+
+    --accent: #15803d;
+    --accent-hover: #166534;
+    --accent-soft: #dcfce7;
+    --on-accent: #ffffff;
+
+    --danger: #b91c1c;
+    --danger-hover: #991b1b;
+    --danger-soft: #fee2e2;
+    --on-danger: #ffffff;
+
+    --focus: #2453d4;
+    --scrim: rgba(4, 10, 24, 0.88);
+
+    --shadow-sm: 0 1px 2px rgba(12, 22, 44, 0.06);
+    --shadow-md: 0 12px 32px -14px rgba(12, 22, 44, 0.28);
+    --shadow-lg: 0 28px 70px -24px rgba(12, 22, 44, 0.38);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 26px;
+    --radius-full: 999px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+
+    --gutter: clamp(16px, 5vw, 32px);
+    --header-h: 60px;
+    --nav-h: 62px;
+
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dur: 180ms;
 }
 
-[data-astryx-theme="dark"] {
-  --color-bg: #111827;
-  --color-bg-alt: #1f2937;
-  --color-text: #f9fafb;
-  --color-text-muted: #9ca3af;
-  --color-accent: #6366f1;
-  --color-accent-hover: #818cf8;
-  --color-border: #374151;
-  --color-surface: #1f2937;
-  --color-surface-hover: #374151;
+/* ---------- Accent palettes (light) ---------- */
+:root[data-accent="sky"] {
+    --h: 201;
+    --brand: #0369a1;
+    --brand-hover: #075985;
+    --brand-soft: #e0f2fe;
+    --on-brand: #ffffff;
+    --focus: #0369a1;
 }
 
-html, body {
-  overflow-x: clip;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+:root[data-accent="teal"] {
+    --h: 174;
+    --brand: #0f766e;
+    --brand-hover: #115e59;
+    --brand-soft: #ccfbf1;
+    --on-brand: #ffffff;
+    --focus: #0f766e;
+}
+
+:root[data-accent="emerald"] {
+    --h: 160;
+    --brand: #047857;
+    --brand-hover: #065f46;
+    --brand-soft: #d1fae5;
+    --on-brand: #ffffff;
+    --focus: #047857;
+}
+
+:root[data-accent="amber"] {
+    --h: 32;
+    --brand: #b45309;
+    --brand-hover: #92400e;
+    --brand-soft: #fef3c7;
+    --on-brand: #ffffff;
+    --focus: #b45309;
+}
+
+:root[data-accent="crimson"] {
+    --h: 348;
+    --brand: #be123c;
+    --brand-hover: #9f1239;
+    --brand-soft: #ffe4e6;
+    --on-brand: #ffffff;
+    --focus: #be123c;
+}
+
+/* ---------- Dark theme ---------- */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #080d1a;
+    --bg-glow-a: hsl(var(--h) 85% 58% / 0.18);
+    --bg-glow-b: hsl(calc(var(--h) + 34) 85% 58% / 0.10);
+    --surface: #0f1728;
+    --surface-2: #162034;
+    --surface-3: #1f2c45;
+    --text: #f1f6ff;
+    --text-muted: #a8b6cf;
+    --border: #223149;
+    --border-strong: #334666;
+
+    --brand: #93b1ff;
+    --brand-hover: #b7caff;
+    --brand-solid: #3563e9;
+    --brand-solid-hover: #4d79f7;
+    --brand-soft: rgba(64, 105, 230, 0.20);
+    --on-brand: #08122e;
+    --on-brand-solid: #ffffff;
+
+    --accent: #4ade80;
+    --accent-hover: #86efac;
+    --accent-soft: rgba(34, 197, 94, 0.14);
+    --on-accent: #052e16;
+
+    --danger: #f87171;
+    --danger-hover: #fca5a5;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --on-danger: #2a0505;
+
+    --focus: #b7caff;
+    --scrim: rgba(2, 6, 16, 0.92);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 14px 38px -16px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 32px 84px -26px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Accent palettes (dark) ---------- */
+:root[data-theme="dark"][data-accent="sky"] {
+    --brand: #7dd3fc;
+    --brand-hover: #bae6fd;
+    --brand-solid: #0369a1;
+    --brand-solid-hover: #0284c7;
+    --brand-soft: rgba(14, 165, 233, 0.20);
+    --on-brand: #082f49;
+    --focus: #bae6fd;
+}
+
+:root[data-theme="dark"][data-accent="teal"] {
+    --brand: #5eead4;
+    --brand-hover: #99f6e4;
+    --brand-solid: #0f766e;
+    --brand-solid-hover: #0d9488;
+    --brand-soft: rgba(20, 184, 166, 0.20);
+    --on-brand: #042f2e;
+    --focus: #99f6e4;
+}
+
+:root[data-theme="dark"][data-accent="emerald"] {
+    --brand: #6ee7b7;
+    --brand-hover: #a7f3d0;
+    --brand-solid: #047857;
+    --brand-solid-hover: #059669;
+    --brand-soft: rgba(16, 185, 129, 0.20);
+    --on-brand: #022c22;
+    --focus: #a7f3d0;
+}
+
+:root[data-theme="dark"][data-accent="amber"] {
+    --brand: #fbbf24;
+    --brand-hover: #fcd34d;
+    --brand-solid: #b45309;
+    --brand-solid-hover: #d97706;
+    --brand-soft: rgba(245, 158, 11, 0.20);
+    --on-brand: #3b1d05;
+    --focus: #fcd34d;
+}
+
+:root[data-theme="dark"][data-accent="crimson"] {
+    --brand: #fda4af;
+    --brand-hover: #fecdd3;
+    --brand-solid: #be123c;
+    --brand-solid-hover: #e11d48;
+    --brand-soft: rgba(244, 63, 94, 0.20);
+    --on-brand: #3f0713;
+    --focus: #fecdd3;
 }

@@ -1,22 +1,58 @@
 {% extends "base.html" %}
+{% block title %}Find a show · ShowProof{% endblock %}
 {% block c %}
-<h2 class="mb-lg">Search setlist.fm</h2>
-<form class="row mb-lg">
-    <input class="grow" name="artist" value="{{a}}" placeholder="Artist" required>
-    <input class="w-80" name="year" value="{{y}}" placeholder="Year">
+<div class="page-head">
+    <div>
+        <p class="eyebrow">setlist.fm</p>
+        <h1>Find a show</h1>
+        <p class="page-sub">Search setlist.fm by artist, then add the gigs you were at.</p>
+    </div>
+</div>
+
+<form class="search-form" method="get" action="/search">
+    <div class="field">
+        <label for="artist">Artist</label>
+        <input id="artist" name="artist" value="{{ a }}" placeholder="e.g. Fontaines D.C." required>
+    </div>
+    <div class="field">
+        <label for="year">Year <span class="hint">optional</span></label>
+        <input id="year" name="year" value="{{ y }}" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2025">
+    </div>
     <button class="btn btn-primary">Search</button>
 </form>
-<div class="grid grid-300 gap-lg">
+
+{% if res %}
+<div class="result-list">
     {% for r in res %}
-        <div class="card card-content">
-            <b class="lead">{{r.artist}}</b> <span class="muted">· {{r.date}}</span><br>
-            <span class="muted small">{{r.venue}}, {{r.city}} · {{r.setlist|length}} songs</span>
-            <form class="mt-md" method="post" action="/add">
-                {{tok()}}
-                <input type="hidden" name="sid" value="{{r.sid}}">
-                <button class="btn btn-primary w-full">I was there</button>
-            </form>
+    <article class="result">
+        <div>
+            <p class="result__date">{{ r.date|prettydate }}</p>
+            <h2>{{ r.artist }}</h2>
+            <p class="result__meta">{{ r.venue }}{% if r.city %} · {{ r.city }}{% endif %} · {{ r.setlist|length }} song{{ '' if r.setlist|length == 1 else 's' }}</p>
         </div>
+        <form method="post" action="/add">
+            {{ tok() }}
+            <input type="hidden" name="sid" value="{{ r.sid }}">
+            <button class="btn btn-secondary">I was there</button>
+        </form>
+    </article>
     {% endfor %}
 </div>
+{% elif a %}
+<div class="empty">
+    <div class="empty__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+    <h2>No shows found</h2>
+    <p>Try a different spelling, or leave the year blank to search every setlist.fm has.</p>
+</div>
+{% else %}
+<div class="empty">
+    <div class="empty__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+    <h2>Search the archive</h2>
+    <p>Enter an artist above. We will show their shows from setlist.fm so you can add the ones you attended.</p>
+</div>
+{% endif %}
 {% endblock %}

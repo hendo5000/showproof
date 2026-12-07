@@ -1,45 +1,95 @@
 {% extends "base.html" %}
+{% block title %}{{ who.name }}'s shows · ShowProof{% endblock %}
 {% block c %}
-<div class="page-header">
-    <h1>{{who.name}}'s shows</h1>
-    <span class="count-badge">{{rows|length}} shows</span>
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Concert log</p>
+        <h1>{{ who.name }}'s shows</h1>
+        <p class="page-sub">
+            {% if mine %}Every gig, setlist and blurry photo in one place.{% else %}The shows {{ who.name }} has been to.{% endif %}
+        </p>
+    </div>
+    <span class="count-pill">{{ rows|length }} show{{ '' if rows|length == 1 else 's' }}</span>
 </div>
 
-<form class="filter-bar">
-    {% if sort!='date' or year %}
-        <button type="submit" class="clear-btn" title="Clear filters">✕</button>
+<form class="filters" method="get" aria-label="Filter shows">
+    <div class="field">
+        <label for="year">Year</label>
+        <select id="year" name="year" onchange="this.form.submit()">
+            <option value="">All years</option>
+            {% for y in years %}
+                <option value="{{ y }}" {% if y == year %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort" name="sort" onchange="this.form.submit()">
+            {% for k, l in [('date', 'Newest first'), ('oldest', 'Oldest first'), ('artist', 'Artist A–Z'), ('venue', 'Venue A–Z'), ('city', 'City A–Z'), ('added', 'Recently added')] %}
+                <option value="{{ k }}" {% if k == sort %}selected{% endif %}>{{ l }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% if sort != 'date' or year %}
+        <a class="btn btn-secondary btn-sm" href="{{ request.path }}">Clear</a>
     {% endif %}
-    <select name="year" onchange="this.form.submit()">
-        <option value="">Years</option>
-        {% for y in years %}
-            <option {{'selected' if y==year}}>{{y}}</option>
-        {% endfor %}
-    </select>
-    <select name="sort" onchange="this.form.submit()">
-        {% for k,l in [('date','Newest'),('oldest','Oldest'),('artist','Artist'),('venue','Venue'),('city','City'),('added','Recently added')] %}
-            <option value="{{k}}" {{'selected' if k==sort}}>Sort: {{l}}</option>
-        {% endfor %}
-    </select>
 </form>
 
-<div class="grid">
+{% if rows %}
+<div class="show-grid">
     {% for r in rows %}
-        <a class="card" href="/c/{{r.id}}" style="--h:{{r.artist|hue}}">
-            <div class="card-media">
-                {% if r.poster %}
-                    <img loading="lazy" src="/cover/{{r.id}}?v={{r.poster[:8]}}">
-                {% elif r.venue %}
-                    <img loading="lazy" src="/venue.img?n={{r.venue|urlencode}}&c={{r.city|urlencode}}" onerror="this.remove()">
-                {% endif %}
-                <div class="card-overlay">
-                    <b>{{r.artist}}</b>
-                    <span>{{r.date}} · {{r.venue}}</span>
-                </div>
+        <a class="show-card" href="/c/{{ r.id }}" style="--h:{{ r.artist|hue }}">
+            <span class="show-card__fallback" aria-hidden="true">{{ r.artist[:1]|upper }}</span>
+            {% if r.poster %}
+                <img src="/cover/{{ r.id }}?v={{ r.poster[:8] }}" alt="" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+            {% elif r.venue %}
+                <img src="/venue.img?n={{ r.venue|urlencode }}&c={{ r.city|urlencode }}" alt="" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async" onerror="this.remove()">
+            {% endif %}
+            <span class="show-card__scrim" aria-hidden="true"></span>
+            {% if r.n %}
+                <span class="show-card__count" aria-label="{{ r.n }} media item{{ '' if r.n == 1 else 's' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 19"/></svg>
+                    {{ r.n }}
+                </span>
+            {% endif %}
+            <div class="show-card__body">
+                <h2>{{ r.artist }}</h2>
+                <p class="show-card__meta">{{ r.date|prettydate }}{% if r.venue %} · {{ r.venue }}{% endif %}</p>
             </div>
-            {% if r.n %}<i class="dot">{{r.n}}</i>{% endif %}
         </a>
-    {% else %}
-        <p class="mu">Nothing yet. Set your setlist.fm username under Me, or tap + at the top.</p>
     {% endfor %}
 </div>
+{% elif year %}
+<div class="empty">
+    <div class="empty__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+    </div>
+    <h2>No shows in {{ year }}</h2>
+    <p>{% if mine %}You have{% else %}{{ who.name }} has{% endif %} not logged any shows from {{ year }}. Try another year.</p>
+    <div class="empty__actions">
+        <a class="btn btn-secondary" href="{{ request.path }}">Show all years</a>
+        {% if mine %}<a class="btn btn-primary" href="/new">Add a show</a>{% endif %}
+    </div>
+</div>
+{% elif mine %}
+<div class="empty">
+    <div class="empty__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg>
+    </div>
+    <h2>No shows yet</h2>
+    <p>Add a gig by hand, or connect your setlist.fm username and import everything you have attended.</p>
+    <div class="empty__actions">
+        <a class="btn btn-primary" href="/new">Add your first show</a>
+        <a class="btn btn-secondary" href="/settings">Import from setlist.fm</a>
+    </div>
+</div>
+{% else %}
+<div class="empty">
+    <div class="empty__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg>
+    </div>
+    <h2>Nothing here yet</h2>
+    <p>{{ who.name }} has not added any shows to their log.</p>
+</div>
+{% endif %}
 {% endblock %}

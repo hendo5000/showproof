@@ -1,9 +1,11 @@
 {% macro badge(m) %}
-    <i class="bd">
+    <span class="media-badge" title="{% if m.platform %}From {{ m.platform|capitalize }}{% else %}Uploaded by {{ m.uname or 'someone' }}{% endif %}">
         {% if m.platform %}
-            <svg viewBox="0 0 24 24">{{ICONS[m.platform]|safe}}</svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{{ ICONS[m.platform]|safe }}</svg>
+            <span class="sr-only">From {{ m.platform|capitalize }}</span>
         {% else %}
-            {{(m.uname or '?')[:1]|upper}}
+            {{ (m.uname or '?')[:1]|upper }}
+            <span class="sr-only">Uploaded by {{ m.uname or 'someone' }}</span>
         {% endif %}
-    </i>
+    </span>
 {% endmacro %}

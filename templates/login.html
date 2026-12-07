@@ -1,16 +1,27 @@
 {% extends "base.html" %}
+{% block title %}Log in · ShowProof{% endblock %}
 {% block c %}
-<div class="container narrow">
-    <div class="card card-content center">
-        <h2 class="mb-lg">Log in</h2>
+<div class="auth">
+    <div class="auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Log in</h1>
+        <p class="auth-sub">Your concert history, setlists and photos — all in one place.</p>
+
         {% if first %}
-            <p class="mb-md muted">No users yet. <a href="/join">Create the admin account</a>.</p>
+            <p class="notice">No users yet. <a href="/join">Create the admin account</a>.</p>
         {% endif %}
-        <form class="stack" method="post">
-            {{tok()}}
-            <input name="name" placeholder="Name" required>
-            <input name="pw" type="password" placeholder="Password required">
-            <button class="btn btn-primary">Log in</button>
+
+        <form class="form" method="post">
+            {{ tok() }}
+            <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="pw">Password</label>
+                <input id="pw" name="pw" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary btn-block">Log in</button>
         </form>
     </div>
 </div>

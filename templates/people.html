@@ -1,12 +1,27 @@
 {% extends "base.html" %}
+{% block title %}People · ShowProof{% endblock %}
 {% block c %}
-<h2 class="mb-lg">People</h2>
-<div class="grid grid-250">
+<div class="page-head">
+    <div>
+        <p class="eyebrow">Community</p>
+        <h1>People</h1>
+        <p class="page-sub">Everyone sharing their concert history.</p>
+    </div>
+</div>
+
+<div class="people-list">
     {% for r in rows %}
-        <a class="card card-content row-between link-plain" href="/u/{{r.name}}">
-            <b class="lead">{{r.name}}</b>
-            <span class="muted small">{{r.n}} shows</span>
+        <a class="person" href="/u/{{ r.name }}" style="--h:{{ r.name|hue }}">
+            <span class="avatar" aria-hidden="true">{{ r.name[:1]|upper }}</span>
+            <span class="person__name">{{ r.name }}</span>
+            <span class="person__count">{{ r.n }} show{{ '' if r.n == 1 else 's' }}</span>
+            <svg class="person__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
+    {% else %}
+        <div class="empty">
+            <h2>No people yet</h2>
+            <p>Invite someone from your account page to start sharing shows.</p>
+        </div>
     {% endfor %}
 </div>
 {% endblock %}

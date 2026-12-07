@@ -1,15 +1,29 @@
 {% extends "base.html" %}
+{% block title %}{{ 'Create admin account' if first else 'Join ShowProof' }}{% endblock %}
 {% block c %}
-<div class="container narrow">
-    <div class="card card-content center">
-        <h2 class="mb-lg">{{'Create admin account' if first else 'Join ShowProof'}}</h2>
-        <form class="stack" method="post">
-            {{tok()}}
-            <input type="hidden" name="token" value="{{tok_value}}">
-            <input name="name" placeholder="Name" required>
-            <input name="pw" type="password" placeholder="Password (8+ chars)" required>
-            <button class="btn btn-primary">Create account</button>
+<div class="auth">
+    <div class="auth-card">
+        <p class="eyebrow">{{ 'First run' if first else 'Invitation' }}</p>
+        <h1>{{ 'Create admin account' if first else 'Join ShowProof' }}</h1>
+        <p class="auth-sub">
+            {% if first %}You are the first person here, so this account will be the admin.{% else %}Pick a name and a password to start your concert log.{% endif %}
+        </p>
+
+        <form class="form" method="post">
+            {{ tok() }}
+            <input type="hidden" name="token" value="{{ tok_value }}">
+            <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="pw">Password</label>
+                <input id="pw" name="pw" type="password" autocomplete="new-password" minlength="8" required>
+                <p class="hint">At least 8 characters.</p>
+            </div>
+            <button class="btn btn-primary btn-block">Create account</button>
         </form>
+        <p class="auth-footer">Already have an account? <a href="/login">Log in</a>.</p>
     </div>
 </div>
 {% endblock %}

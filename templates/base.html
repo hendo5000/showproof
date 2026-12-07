@@ -1,60 +1,117 @@
 <!doctype html>
-<html lang="en" data-astryx-theme="neutral">
+<html lang="en" data-theme="{{ prefs.theme }}" data-theme-pref="{{ prefs.theme }}" data-accent="{{ prefs.accent }}">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <title>ShowProof</title>
-    <link rel="icon" href="/logo.svg">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{% block title %}ShowProof{% endblock %}</title>
+    <meta name="description" content="A self-hosted log of the shows you have been to.">
+    <link rel="icon" href="/logo.svg?v=2">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
     <meta name="apple-mobile-web-app-title" content="ShowProof">
-    <meta name="theme-color" content="#f1f1f1" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1b1b1b" media="(prefers-color-scheme: dark)">
-    <link rel="stylesheet" href="/static/astryx/fonts.css">
-    <link rel="stylesheet" href="/static/astryx/theme.css">
+    <meta name="theme-color" id="theme-color" content="{{ '#080d1a' if prefs.theme == 'dark' else '#f3f6fc' }}">
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const meta = document.getElementById("theme-color");
+            const pref = root.dataset.themePref;
+            const dark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const apply = () => {
+                const theme = pref === "light" || pref === "dark" ? pref : (dark() ? "dark" : "light");
+                root.dataset.theme = theme;
+                if (meta) meta.content = theme === "dark" ? "#080d1a" : "#f3f6fc";
+            };
+            apply();
+            if (pref !== "light" && pref !== "dark") {
+                window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", apply);
+            }
+        })();
+    </script>
+    <link rel="preload" href="/static/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/static/fonts.css">
     <link rel="stylesheet" href="/static/tokens.css">
     <link rel="stylesheet" href="/static/style.css">
+    <script defer src="/static/app.js"></script>
 </head>
-<body>
-<header>
-    <div class="header-inner">
-        <a class="brand" href="/">
-            <img src="/logo.svg" alt="">
+<body class="{{ 'has-tabbar' if g.user }}">
+<a class="skip-link" href="#main">Skip to content</a>
+
+{% set e = request.endpoint %}
+<header class="site-header">
+    <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="ShowProof home">
+            <img src="/logo.svg?v=2" alt="" width="32" height="32">
             <span>ShowProof</span>
         </a>
+
         {% if g.user %}
-        <a class="ib" href="/new" aria-label="Add show" title="Add Show">
-            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+            <a class="nav-link" href="/" {% if e in ('home', 'user', 'concert') %}aria-current="page"{% endif %}>Shows</a>
+            <a class="nav-link" href="/people" {% if e == 'people' %}aria-current="page"{% endif %}>People</a>
+            <a class="nav-link" href="/search" {% if e == 'search' %}aria-current="page"{% endif %}>Search</a>
+            <a class="nav-link" href="/settings" {% if e in ('settings', 'invites') %}aria-current="page"{% endif %}>Me</a>
+        </nav>
+        <div class="header-actions">
+            <a class="btn btn-primary btn-sm" href="/new">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+                Add show
+            </a>
+        </div>
         {% endif %}
     </div>
 </header>
-<main class="container">
-    {% for m in get_flashed_messages() %}
-    <p class="flash">{{m}}</p>
-    {% endfor %}
+
+<main id="main" class="site-main">
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flashes" aria-live="polite">
+            {% for m in messages %}
+            <div class="flash" role="status">
+                <span>{{ m }}</span>
+                <button class="flash__close" type="button" aria-label="Dismiss message" data-dismiss>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
     {% block c %}{% endblock %}
 </main>
+
 {% if g.user %}
-    {% set e = request.endpoint %}
-    <div class="bar">
-        <nav class="pill">
-            <a href="/" class="{{'on' if e in ('home','user','concert','new')}}">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                Shows
-            </a>
-            <a href="/people" class="{{'on' if e=='people'}}">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                People
-            </a>
-            <a href="/settings" class="{{'on' if e in ('settings','invites')}}">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                Me
-            </a>
-        </nav>
-        <a class="sb {{'on' if e=='search'}}" href="/search">
-            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </a>
-    </div>
+<nav class="tabbar" aria-label="Primary">
+    <a class="tab" href="/" {% if e in ('home', 'user', 'concert') %}aria-current="page"{% endif %}>
+        <span class="tab__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+        </span>
+        <span>Shows</span>
+    </a>
+    <a class="tab" href="/people" {% if e == 'people' %}aria-current="page"{% endif %}>
+        <span class="tab__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <span>People</span>
+    </a>
+    <a class="tab tab--add" href="/new" {% if e == 'new' %}aria-current="page"{% endif %}>
+        <span class="tab__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span>Add</span>
+    </a>
+    <a class="tab" href="/search" {% if e == 'search' %}aria-current="page"{% endif %}>
+        <span class="tab__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <span>Search</span>
+    </a>
+    <a class="tab" href="/settings" {% if e in ('settings', 'invites') %}aria-current="page"{% endif %}>
+        <span class="tab__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <span>Me</span>
+    </a>
+</nav>
 {% endif %}
 </body>
 </html>

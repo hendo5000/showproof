@@ -1,0 +1,9 @@
+/* Self-hosted Inter (SIL Open Font License).
+   One variable file covers every weight used in the interface. */
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/static/fonts/inter-variable.woff2") format("woff2");
+}
