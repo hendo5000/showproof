@@ -291,6 +291,7 @@
     </div>
     <div class="viewer__footer">
         <span>{{ c.artist }} · {{ c.date|prettydate }}</span>
+        {% if media|length > 1 %}<span class="viewer__hint">Scroll or swipe for more</span>{% endif %}
     </div>
 </dialog>
 {% endif %}

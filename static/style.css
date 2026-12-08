@@ -1697,11 +1697,19 @@ details[open] > summary .chevron {
 
 .viewer__footer {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 2px;
     padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
     color: rgba(255, 255, 255, 0.55);
     font-size: 0.75rem;
+    text-align: center;
+}
+
+.viewer__hint {
+    color: rgba(255, 255, 255, 0.36);
+    font-size: 0.7rem;
 }
 
 html.viewer-open,
